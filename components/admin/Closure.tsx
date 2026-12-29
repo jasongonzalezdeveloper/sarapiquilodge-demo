@@ -11,6 +11,7 @@ import type { AppState, ClosureChoice, ISODate } from "@/lib/domain/types";
 import { useStore } from "../hooks";
 import { Alert, btn, Card, Field, inputClass, Modal, Pill, Row } from "../ui";
 import { AdminPage } from "./shell";
+import { bookingHref } from "@/lib/site";
 
 const CHOICES: Record<ClosureChoice, string> = {
   cambiar_fecha: "Cambió la fecha",
@@ -42,7 +43,7 @@ function Affected({ state, until, notified }: { state: AppState; until: ISODate 
       <ul className="max-h-80 overflow-y-auto">
         {list.map((b) => (
           <li key={b.id} className="flex items-center justify-between gap-2 border-t border-line py-2 text-sm">
-            <Link href={`/admin/reservas/${b.id}`}>
+            <Link href={bookingHref(b.id)}>
               <strong className="block">{b.guest.name}</strong>
               <span className="text-xs text-muted">{dateRange(b.checkIn, b.checkOut)} · pagado {colones(paidTotal(b))}</span>
             </Link>

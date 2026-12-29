@@ -14,6 +14,7 @@ import { useDraft, useStore } from "../hooks";
 import { Alert, btn, Card, Check, Field, inputClass, Loading, Row } from "../ui";
 import { BookingLayout, DemoNotice, Logo, StepHeader, SummaryBar, whatsappLink } from "./chrome";
 import { DepositLines, QuoteLines, StayDetails } from "./Summary";
+import { asset } from "@/lib/site";
 
 function NothingChosen() {
   return (
@@ -165,7 +166,7 @@ export function Payment() {
             {rejected && <Alert tone="danger">El pago fue rechazado y no se creó la reserva. Puede intentarlo de nuevo.</Alert>}
             <Card className="flex gap-3">
               <div className="relative size-20 shrink-0 overflow-hidden rounded-xl">
-                <Image src="/img/hab2.jpg" alt="" fill sizes="80px" className="object-cover" />
+                <Image src={asset("/img/hab2.jpg")} alt="" fill sizes="80px" className="object-cover" />
               </div>
               <div className="text-sm">
                 <p className="font-bold">{plural(q.rooms, "habitación", "habitaciones")} · {peopleLabel(q.people)}</p>

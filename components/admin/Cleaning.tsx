@@ -9,6 +9,7 @@ import type { AppState, Room } from "@/lib/domain/types";
 import { useStore } from "../hooks";
 import { btn, Card, Pill } from "../ui";
 import { AdminPage } from "./shell";
+import { bookingHref } from "@/lib/site";
 
 export function Cleaning() {
   const state = useStore();
@@ -60,7 +61,7 @@ function Lists({ state }: { state: AppState }) {
           const out = occupiedByLeaving(r);
           return out
             ? card(r, <Pill tone="warn">Aún ocupada</Pill>, `Salida de hoy: ${out.guest.name}`,
-                <Link href={`/admin/reservas/${out.id}/check-out`} className={btn("outline", "w-full")}>Hacer check-out</Link>)
+                <Link href={bookingHref(out.id, "check-out")} className={btn("outline", "w-full")}>Hacer check-out</Link>)
             : card(r, <Pill tone="warn">Por limpiar</Pill>, note(r),
                 <button type="button" className={btn("dark", "w-full")} onClick={() => setRoomCleaning(r.id, "limpiando")}>Empezar limpieza</button>);
         })}

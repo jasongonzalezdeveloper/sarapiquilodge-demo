@@ -15,6 +15,7 @@ import { useStore } from "../hooks";
 import { Alert, btn, Card, Check, Loading, Pill, Stepper } from "../ui";
 import { BookingLayout, StepHeader, SummaryBar } from "./chrome";
 import { DepositLines, StayDetails } from "./Summary";
+import { asset } from "@/lib/site";
 
 export function Availability() {
   const state = useStore();
@@ -188,7 +189,7 @@ function Picker({ state }: { state: AppState }) {
             return (
               <Card key={type.key} className={`flex gap-3 ${count ? "border-brand-ink ring-1 ring-brand-ink" : ""}`} data-testid="tipo-habitacion">
                 <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-xl sm:w-28">
-                  <Image src={type.floor === 1 ? "/img/hab1.jpg" : "/img/hab2.jpg"} alt="" fill sizes="112px" className="object-cover" />
+                  <Image src={asset(type.floor === 1 ? "/img/hab1.jpg" : "/img/hab2.jpg")} alt="" fill sizes="112px" className="object-cover" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <h3 className="font-bold leading-tight">{floorLabel(type.floor)}</h3>

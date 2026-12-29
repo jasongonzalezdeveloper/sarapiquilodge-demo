@@ -1,7 +1,15 @@
 import { expect, test as base, type Page } from "@playwright/test";
 
+/** Subcarpeta donde se publica (vacía en local). */
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 /** Toda prueba falla si la consola muestra errores. */
 const test = base.extend<{ errors: string[] }>({
+  page: async ({ page }, provide) => {
+    const goto = page.goto.bind(page);
+    page.goto = (url, options) => goto(`${BASE}${url}`, options);
+    await provide(page);
+  },
   errors: [
     async ({ page }, use) => {
       const errors: string[] = [];
@@ -17,6 +25,13 @@ const test = base.extend<{ errors: string[] }>({
 async function noOverflow(page: Page) {
   const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(extra, `desborde horizontal en ${page.url()}`).toBeLessThanOrEqual(0);
+}
+
+async function imagesLoad(page: Page) {
+  const sources = await page.locator("img").evaluateAll((all) => all.map((img) => img.getAttribute("src")!));
+  for (const src of new Set(sources)) {
+    expect((await page.request.get(src)).ok(), `imagen rota: ${src}`).toBe(true);
+  }
 }
 
 async function login(page: Page, path = "/admin") {
@@ -52,11 +67,12 @@ test("ninguna pantalla se desborda ni muestra errores", async ({ page }) => {
     await page.goto(path);
     await expect(page.locator("h1").first()).toBeVisible();
     await noOverflow(page);
+    await imagesLoad(page);
   }
   await login(page);
   for (const path of [
-    "/admin/hoy", "/admin/calendario", "/admin/reservas", "/admin/reservas/SL-2027-0114",
-    "/admin/reservas/SL-2027-0114/check-in", "/admin/reservas/SL-2027-0114/extender", "/admin/checkin",
+    "/admin/hoy", "/admin/calendario", "/admin/reservas", "/admin/reservas/detalle?id=SL-2027-0114",
+    "/admin/reservas/check-in?id=SL-2027-0114", "/admin/reservas/extender?id=SL-2027-0114", "/admin/checkin",
     "/admin/limpieza", "/admin/habitaciones", "/admin/nueva", "/admin/tarifas", "/admin/reportes",
     "/admin/ajustes", "/admin/cierre",
   ]) {
@@ -64,7 +80,7 @@ test("ninguna pantalla se desborda ni muestra errores", async ({ page }) => {
     await expect(page.locator("h1").first()).toBeVisible();
     await expect(page.getByText("Cargando...")).toHaveCount(0);
     await noOverflow(page);
-    await page.screenshot({ path: `test-results/capturas/${test.info().project.name}${path.replaceAll("/", "-")}.png`, fullPage: true });
+    await page.screenshot({ path: `test-results/capturas/${test.info().project.name}${path.replaceAll(/[/?=]/g, "-")}.png`, fullPage: true });
   }
 });
 
@@ -72,7 +88,7 @@ test("el panel pide entrar y la página pública no enlaza a él", async ({ page
   await page.goto("/admin/hoy");
   await expect(page.getByRole("button", { name: "Acceder" })).toBeVisible();
   await page.goto("/");
-  await expect(page.locator('a[href^="/admin"]')).toHaveCount(0);
+  await expect(page.locator(`a[href^="${BASE}/admin"]`)).toHaveCount(0);
 });
 
 test("1 y 8: reservar y pagar aparece en el panel, persiste y se puede reiniciar", async ({ page }) => {
@@ -86,7 +102,7 @@ test("1 y 8: reservar y pagar aparece en el panel, persiste y se puede reiniciar
   await login(page, "/admin/hoy");
   await expect(page.getByTestId("llegada").filter({ hasText: "Prueba Huésped" })).toBeVisible();
   await page.goto("/admin/calendario");
-  await expect(page.locator(`a[href="/admin/reservas/${code}"]`).first()).toBeAttached();
+  await expect(page.locator(`a[href="${BASE}/admin/reservas/detalle/?id=${code}"]`).first()).toBeAttached();
   await page.goto("/admin/reservas");
   await expect(page.getByTestId("reserva").filter({ hasText: "Prueba Huésped" })).toBeVisible();
 
@@ -102,7 +118,7 @@ test("1 y 8: reservar y pagar aparece en el panel, persiste y se puede reiniciar
 });
 
 test("2: se resuelve la extensión pendiente y se ve en Mi reserva", async ({ page }) => {
-  await login(page, "/admin/reservas/SL-2027-0114/extender");
+  await login(page, "/admin/reservas/extender?id=SL-2027-0114");
   await expect(page.getByTestId("opcion").first()).toBeVisible();
   await page.getByRole("button", { name: "Confirmar y avisar por WhatsApp" }).click();
   await expect(page.getByText(/^Aprobado:/)).toBeVisible();
@@ -114,7 +130,7 @@ test("2b: la solicitud hecha por el huésped llega al panel y se puede rechazar"
   await page.goto("/mi-reserva?codigo=SL-2027-0106");
   await page.getByRole("button", { name: "Solicitar extensión" }).click();
   await expect(page.getByText("Solicitud enviada, pendiente de respuesta")).toBeVisible();
-  await login(page, "/admin/reservas/SL-2027-0106/extender");
+  await login(page, "/admin/reservas/extender?id=SL-2027-0106");
   await page.getByRole("button", { name: "Avisar que no hay disponibilidad" }).click();
   await expect(page.getByText(/^No hay disponibilidad/)).toBeVisible();
   await page.goto("/mi-reserva?codigo=SL-2027-0106");
@@ -155,7 +171,7 @@ test("5: crear una reserva por teléfono", async ({ page }) => {
   await page.getByLabel("Cómo llegó").selectOption("telefono");
   await page.getByRole("checkbox", { name: /^Hab\./ }).first().check();
   await page.getByRole("button", { name: "Ya pagó por SINPE" }).click();
-  await expect(page).toHaveURL(/\/admin\/reservas\/SL-2027-\d{4}/);
+  await expect(page).toHaveURL(/\/admin\/reservas\/detalle\/\?id=SL-2027-\d{4}/);
   await expect(page.getByText("Llamada Prueba").first()).toBeVisible();
 });
 
@@ -222,7 +238,9 @@ test("10: el total cambia con personas y comidas", async ({ page }) => {
 
 test("11: cada tour abre su detalle con el mensaje de WhatsApp", async ({ page }) => {
   await page.goto("/tours");
-  const links = await page.locator('a[href^="/tours/"]').evaluateAll((all) => [...new Set(all.map((a) => a.getAttribute("href")!))]);
+  const hrefs = await page.locator(`a[href^="${BASE}/tours/"]`).evaluateAll((all) => all.map((a) => a.getAttribute("href")!));
+  // Sin la subcarpeta (goto la agrega) y sin el enlace a la lista misma.
+  const links = [...new Set(hrefs.map((h) => h.slice(BASE.length)).filter((h) => h !== "/tours/"))];
   expect(links.length).toBe(7);
   for (const href of links) {
     await page.goto(href);

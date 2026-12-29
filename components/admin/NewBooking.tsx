@@ -13,6 +13,7 @@ import { useStore } from "../hooks";
 import { QuoteLines } from "../site/Summary";
 import { Alert, btn, Card, Check, Field, inputClass, Pill, Row, Stepper } from "../ui";
 import { AdminPage } from "./shell";
+import { bookingHref } from "@/lib/site";
 
 export function NewBooking({ arrival }: { arrival?: string }) {
   const state = useStore();
@@ -64,7 +65,7 @@ function Form({ state, arrival }: { state: AppState; arrival?: string }) {
     if (agent && (!institution.trim() || !badge.trim())) return setError("Para la tarifa de agente falta la institución y el carnet.");
     try {
       const booking = createBooking({ ...draft, guest: { name: name.trim(), phone: phone.trim(), email: "", idNumber: "" }, source, deposit: method });
-      router.push(`/admin/reservas/${booking.id}`);
+      router.push(bookingHref(booking.id));
     } catch (e) {
       setError((e as Error).message);
     }

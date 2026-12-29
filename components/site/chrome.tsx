@@ -4,7 +4,7 @@ import { ChevronLeft, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { MAPS_LINK, PHONE, WHATSAPP, whatsappLink } from "@/lib/site";
+import { asset, MAPS_LINK, PHONE, WHATSAPP, whatsappLink } from "@/lib/site";
 import { btn } from "../ui";
 
 export { MAPS_LINK, PHONE, WHATSAPP, whatsappLink };
@@ -19,7 +19,7 @@ const LINKS = [
 ];
 
 export function Logo({ className = "h-14 w-auto" }: { className?: string }) {
-  return <Image src="/img/logo.png" alt="Sarapiquí Lodge" width={132} height={56} className={className} priority />;
+  return <Image src={asset("/img/logo.png")} alt="Sarapiquí Lodge" width={132} height={56} className={className} priority />;
 }
 
 export function DemoNotice() {

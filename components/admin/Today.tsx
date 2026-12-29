@@ -13,6 +13,7 @@ import { useStore } from "../hooks";
 import { btn, Card } from "../ui";
 import { BalancePill, ClosureLink, roomsText } from "./common";
 import { AdminPage } from "./shell";
+import { bookingHref } from "@/lib/site";
 
 const TILE: Record<RoomNow, { label: string; style: string }> = {
   libre: { label: "Libre", style: "border-line bg-white" },
@@ -71,7 +72,7 @@ function Content({ state }: { state: AppState }) {
         const b = findBooking(state, e.bookingId);
         if (!b) return null;
         return (
-          <Link key={e.id} href={`/admin/reservas/${b.id}/extender`} className="block rounded-2xl bg-warn p-4 text-warn-ink">
+          <Link key={e.id} href={bookingHref(b.id, "extender")} className="block rounded-2xl bg-warn p-4 text-warn-ink">
             <span className="block font-bold">Solicitud de extensión</span>
             <span className="text-sm">{b.guest.name} quiere {nightsLabel(diffDays(b.checkOut, e.newCheckOut))} más. Toque para resolver ›</span>
           </Link>
@@ -101,13 +102,13 @@ function Content({ state }: { state: AppState }) {
           {leaving.map((b) => (
             <Card key={b.id} data-testid="salida">
               <div className="flex items-start justify-between gap-2">
-                <Link href={`/admin/reservas/${b.id}`} className="block">
+                <Link href={bookingHref(b.id)} className="block">
                   <span className="block font-bold">{b.guest.name}</span>
                   <span className="text-xs text-muted">{roomsText(b)} · antes {state.settings.checkOutTime}</span>
                 </Link>
                 <BalancePill booking={b} />
               </div>
-              <Link href={`/admin/reservas/${b.id}/check-out`} className={btn("dark", "mt-3 w-full")}>Check-out</Link>
+              <Link href={bookingHref(b.id, "check-out")} className={btn("dark", "mt-3 w-full")}>Check-out</Link>
             </Card>
           ))}
         </section>
@@ -127,7 +128,7 @@ function Content({ state }: { state: AppState }) {
           <h2 id="enlaces" className="text-lg font-bold">Enlaces de pago sin pagar</h2>
           {links.map((b) => (
             <Card key={b.id} className="flex flex-wrap items-center justify-between gap-2">
-              <Link href={`/admin/reservas/${b.id}`} className="text-sm">
+              <Link href={bookingHref(b.id)} className="text-sm">
                 <strong className="block">{b.guest.name}</strong>
                 <span className="text-muted">{roomsText(b)} · {b.code}</span>
               </Link>
@@ -151,7 +152,7 @@ function Content({ state }: { state: AppState }) {
             );
             return (
               <li key={r.id} className={`rounded-xl border-2 text-center ${tile.style}`}>
-                {booking ? <Link href={`/admin/reservas/${booking.id}`} className="block p-2">{content}</Link> : <div className="p-2">{content}</div>}
+                {booking ? <Link href={bookingHref(booking.id)} className="block p-2">{content}</Link> : <div className="p-2">{content}</div>}
               </li>
             );
           })}
@@ -168,7 +169,7 @@ function Arrival({ booking }: { booking: Booking }) {
   return (
     <Card data-testid="llegada">
       <div className="flex items-start justify-between gap-2">
-        <Link href={`/admin/reservas/${booking.id}`} className="block">
+        <Link href={bookingHref(booking.id)} className="block">
           <span className="block font-bold">{booking.guest.name}</span>
           <span className="text-xs text-muted">
             {roomsText(booking)} · {nightsLabel(diffDays(booking.checkIn, booking.checkOut))}
@@ -177,7 +178,7 @@ function Arrival({ booking }: { booking: Booking }) {
         </Link>
         <BalancePill booking={booking} />
       </div>
-      <Link href={`/admin/reservas/${booking.id}/check-in`} className={btn("primary", "mt-3 w-full")}>Check-in</Link>
+      <Link href={bookingHref(booking.id, "check-in")} className={btn("primary", "mt-3 w-full")}>Check-in</Link>
     </Card>
   );
 }

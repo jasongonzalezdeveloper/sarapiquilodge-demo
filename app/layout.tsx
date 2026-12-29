@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+import { asset } from "@/lib/site";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: { default: "Sarapiquí Lodge", template: "%s · Sarapiquí Lodge" },
   description: "Cabinas céntricas, comedor y parqueo privado en Puerto Viejo de Sarapiquí.",
   robots: { index: false, follow: false },
-  icons: { icon: "/img/logo.png" },
+  icons: { icon: asset("/img/logo.png") },
 };
 
 export const viewport: Viewport = {

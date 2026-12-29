@@ -15,6 +15,7 @@ import { QuoteLines } from "../site/Summary";
 import { Alert, btn, Card, inputClass, Modal, Pill, Row } from "../ui";
 import { BalancePill, ChangeRoomModal, roomsText, statusText } from "./common";
 import { AdminPage } from "./shell";
+import { bookingHref } from "@/lib/site";
 
 const FILTERS = [
   { key: "proximas", label: "Próximas", match: (b: Booking) => b.status === "confirmada" },
@@ -58,7 +59,7 @@ export function BookingList() {
       <ul className="grid gap-3 lg:grid-cols-2">
         {list.map((b) => (
           <li key={b.id}>
-            <Link href={`/admin/reservas/${b.id}`} className="block rounded-2xl border border-line bg-white p-4 shadow-card" data-testid="reserva">
+            <Link href={bookingHref(b.id)} className="block rounded-2xl border border-line bg-white p-4 shadow-card" data-testid="reserva">
               <span className="flex items-start justify-between gap-2">
                 <strong>{b.guest.name}</strong>
                 <Pill tone={b.status === "hospedado" ? "dark" : "neutral"}>{statusText(b)}</Pill>
@@ -111,8 +112,8 @@ function Detail({ state, booking }: { state: AppState; booking: Booking }) {
           </div>
           <Pill tone={booking.status === "hospedado" ? "dark" : "warn"}>{statusText(booking)}</Pill>
         </div>
-        {arriving && <Link href={`/admin/reservas/${booking.id}/check-in`} className={btn("primary", "mt-3 w-full")}>Hacer check-in ahora</Link>}
-        {booking.status === "hospedado" && <Link href={`/admin/reservas/${booking.id}/check-out`} className={btn("dark", "mt-3 w-full")}>Hacer check-out</Link>}
+        {arriving && <Link href={bookingHref(booking.id, "check-in")} className={btn("primary", "mt-3 w-full")}>Hacer check-in ahora</Link>}
+        {booking.status === "hospedado" && <Link href={bookingHref(booking.id, "check-out")} className={btn("dark", "mt-3 w-full")}>Hacer check-out</Link>}
         {booking.status === "hospedado" && booking.checkIn === TODAY && (
           <button type="button" className={btn("outline", "mt-2 w-full")} onClick={() => undoCheckIn(booking.id)}>Deshacer check-in</button>
         )}
@@ -120,7 +121,7 @@ function Detail({ state, booking }: { state: AppState; booking: Booking }) {
 
       {message && <Alert tone="green">{message}</Alert>}
       {extension && (
-        <Link href={`/admin/reservas/${booking.id}/extender`} className="block rounded-2xl bg-warn p-4 text-sm font-semibold text-warn-ink">
+        <Link href={bookingHref(booking.id, "extender")} className="block rounded-2xl bg-warn p-4 text-sm font-semibold text-warn-ink">
           Pidió extender su estadía. Toque para resolver ›
         </Link>
       )}
@@ -169,7 +170,7 @@ function Detail({ state, booking }: { state: AppState; booking: Booking }) {
         )}
         {active && (
           <>
-            <Link href={`/admin/reservas/${booking.id}/extender`} className={action}>Extender estadía {chevron}</Link>
+            <Link href={bookingHref(booking.id, "extender")} className={action}>Extender estadía {chevron}</Link>
             <button type="button" className={action} onClick={() => setModal("room")}>Cambiar habitación {chevron}</button>
           </>
         )}

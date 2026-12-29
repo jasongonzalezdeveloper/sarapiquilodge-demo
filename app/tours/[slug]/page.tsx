@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { DemoNotice, SiteFooter, SiteHeader } from "@/components/site/chrome";
 import { btn } from "@/components/styles";
 import { getTour, getTours } from "@/lib/data/tours";
-import { whatsappLink } from "@/lib/site";
+import { asset, whatsappLink } from "@/lib/site";
 
 export function generateStaticParams() {
   return getTours().map((t) => ({ slug: t.slug }));
@@ -30,7 +30,7 @@ export default async function Page({ params }: PageProps<"/tours/[slug]">) {
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {tour.photos.map((photo, i) => (
             <div key={photo} className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-              <Image src={photo} alt={`Foto de ejemplo ${i + 1} para ${tour.name}`} fill priority={i === 0} sizes="(min-width: 640px) 360px, 100vw" className="object-cover" />
+              <Image src={asset(photo)} alt={`Foto de ejemplo ${i + 1} para ${tour.name}`} fill priority={i === 0} sizes="(min-width: 640px) 360px, 100vw" className="object-cover" />
             </div>
           ))}
         </div>

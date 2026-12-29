@@ -13,12 +13,13 @@ import { useStore } from "../hooks";
 import { Alert, btn, Card, Field, inputClass, Pill, Row } from "../ui";
 import { roomsText } from "./common";
 import { AdminPage } from "./shell";
+import { bookingHref } from "@/lib/site";
 
 export function ExtendScreen({ id }: { id: string }) {
   const state = useStore();
   const booking = state && findBooking(state, id);
   return (
-    <AdminPage title="Extender estadía" subtitle={booking ? `${booking.guest.name} · ${roomsText(booking)}` : undefined} back={`/admin/reservas/${id}`}>
+    <AdminPage title="Extender estadía" subtitle={booking ? `${booking.guest.name} · ${roomsText(booking)}` : undefined} back={bookingHref(id)}>
       {state && (!booking ? <Alert tone="danger">No encontramos esa reserva.</Alert>
         : !holdsRoom(booking) ? <Alert tone="danger">Esta reserva ya no se puede extender.</Alert>
         : <Form state={state} booking={booking} />)}
@@ -39,7 +40,7 @@ function Form({ state, booking }: { state: AppState; booking: Booking }) {
       <>
         <Alert tone="green">{answer}</Alert>
         <p className="text-sm text-muted">Aviso enviado por WhatsApp (simulado). La persona lo ve en «Mi reserva» con el código {booking.code}.</p>
-        <Link href={`/admin/reservas/${booking.id}`} className={btn("primary", "w-full")}>Ver reserva</Link>
+        <Link href={bookingHref(booking.id)} className={btn("primary", "w-full")}>Ver reserva</Link>
         <Link href="/admin/hoy" className={btn("outline", "w-full")}>Volver a Hoy</Link>
       </>
     );

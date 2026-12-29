@@ -11,6 +11,7 @@ import type { AppState, Booking, ISODate, Room } from "@/lib/domain/types";
 import { useStore } from "../hooks";
 import { btn, Card } from "../ui";
 import { AdminPage } from "./shell";
+import { bookingHref } from "@/lib/site";
 
 const COLUMNS = { gridTemplateColumns: "2.75rem repeat(7, minmax(0, 1fr))" };
 
@@ -112,7 +113,7 @@ function RoomRow({ state, room, days }: { state: AppState; room: Room; days: ISO
         return (
           <Link
             key={`${booking.id}-${from}`}
-            href={`/admin/reservas/${booking.id}`}
+            href={bookingHref(booking.id)}
             aria-label={`${booking.guest.name}, habitación ${room.number}, ${dateRange(booking.checkIn, booking.checkOut)}, ${bar.note}`}
             className={`z-10 mx-px my-0.5 min-w-0 overflow-hidden rounded-lg px-1 py-1 text-[10px] leading-tight ${bar.style}`}
             style={{ gridColumn: `${from + 2} / ${to + 2}`, gridRow: 1 }}

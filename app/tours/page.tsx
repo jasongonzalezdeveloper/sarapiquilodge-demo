@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { DemoNotice, SiteFooter, SiteHeader } from "@/components/site/chrome";
 import { getTours } from "@/lib/data/tours";
+import { asset } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Explore Sarapiquí" };
 
@@ -21,7 +22,7 @@ export default function Page() {
             <li key={t.slug}>
               <Link href={`/tours/${t.slug}`} className="block h-full overflow-hidden rounded-2xl border border-line bg-white shadow-card">
                 <span className="relative block aspect-[16/10]">
-                  <Image src={t.photos[0]} alt="" fill sizes="(min-width: 1024px) 320px, 100vw" className="object-cover" />
+                  <Image src={asset(t.photos[0])} alt="" fill sizes="(min-width: 1024px) 320px, 100vw" className="object-cover" />
                 </span>
                 <span className="block p-4">
                   <span className="block text-lg font-bold">{t.name}</span>

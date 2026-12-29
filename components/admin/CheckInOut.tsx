@@ -13,6 +13,7 @@ import { QuoteLines } from "../site/Summary";
 import { Alert, btn, Card, Check, Field, inputClass, Modal, Pill, Row } from "../ui";
 import { BalancePill, ChangeRoomModal, roomsText } from "./common";
 import { AdminPage } from "./shell";
+import { bookingHref } from "@/lib/site";
 
 export function QuickCheckIn() {
   const state = useStore();
@@ -21,7 +22,7 @@ export function QuickCheckIn() {
     <AdminPage title="Check-in rápido" subtitle="Toque a quién está llegando" back="/admin/hoy">
       {list.length === 0 && <Alert tone="green">No quedan llegadas pendientes hoy.</Alert>}
       {list.map((b) => (
-        <Link key={b.id} href={`/admin/reservas/${b.id}/check-in`} className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-white p-4 shadow-card" data-testid="llegada">
+        <Link key={b.id} href={bookingHref(b.id, "check-in")} className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-white p-4 shadow-card" data-testid="llegada">
           <span>
             <span className="block text-lg font-bold">{b.guest.name}</span>
             <span className="text-sm text-muted">{roomsText(b)} · {b.code}</span>
@@ -80,7 +81,7 @@ function CheckInForm({ state, booking }: { state: AppState; booking: Booking }) 
       <>
         <Alert tone="green"><strong>{booking.guest.name}</strong> ya está hospedado. Saldo: {colones(balance(booking))}.</Alert>
         <Link href="/admin/hoy" className={btn("primary", "w-full")}>Volver a Hoy</Link>
-        <Link href={`/admin/reservas/${booking.id}`} className={btn("outline", "w-full")}>Ver reserva o deshacer</Link>
+        <Link href={bookingHref(booking.id)} className={btn("outline", "w-full")}>Ver reserva o deshacer</Link>
       </>
     );
   }

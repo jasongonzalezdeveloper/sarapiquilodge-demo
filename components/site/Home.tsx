@@ -15,6 +15,7 @@ import { Calendar, type Range } from "../Calendar";
 import { useStore } from "../hooks";
 import { btn, Card, Check, Loading, Pill, Stepper } from "../ui";
 import { DemoNotice, MAPS_LINK, PHONE, SiteFooter, SiteHeader, WHATSAPP, whatsappLink } from "./chrome";
+import { asset } from "@/lib/site";
 
 export function Home() {
   const state = useStore();
@@ -51,7 +52,7 @@ function OpenHome({ state }: { state: AppState | null }) {
       <div className="relative">
         <SiteHeader overlay />
         <section className="relative isolate flex min-h-[30rem] items-end px-4 pb-24 pt-24 text-white lg:min-h-[34rem]">
-          <Image src="/img/hero.jpg" alt="Vista aérea del bosque alrededor del lodge" fill priority sizes="100vw" className="-z-20 object-cover" />
+          <Image src={asset("/img/hero.jpg")} alt="Vista aérea del bosque alrededor del lodge" fill priority sizes="100vw" className="-z-20 object-cover" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest/90 via-forest/50 to-forest/40" />
           <div className="mx-auto w-full max-w-5xl">
             <p className="mb-3 inline-block rounded-full bg-brand px-3 py-1.5 text-xs font-semibold text-forest">Puerto Viejo de Sarapiquí</p>
@@ -156,7 +157,7 @@ function OpenHome({ state }: { state: AppState | null }) {
 
         <section id="area-comun" className="mx-auto grid max-w-5xl scroll-mt-4 gap-5 px-4 py-10 lg:grid-cols-2 lg:items-center">
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-            <Image src="/img/deck.jpg" alt="Terraza de madera con jardín en el área común" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+            <Image src={asset("/img/deck.jpg")} alt="Terraza de madera con jardín en el área común" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
           </div>
           <div>
             <h2 className="text-2xl font-bold lg:text-3xl">Área común</h2>
@@ -210,7 +211,7 @@ function FloorCard({
   return (
     <article className="overflow-hidden rounded-2xl border border-line bg-white shadow-card">
       <div className="relative aspect-[16/10]">
-        <Image src={photo} alt={floor === 1 ? "Habitación del primer piso" : "Corredor del segundo piso"} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+        <Image src={asset(photo)} alt={floor === 1 ? "Habitación del primer piso" : "Corredor del segundo piso"} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
         <p className="absolute left-3 top-3">
           {free === 0 ? <Pill tone="danger">Sin espacio en esas fechas</Pill>
             : free === 1 ? <Pill tone="warn">¡Queda 1 de {total}!</Pill>
@@ -251,7 +252,7 @@ function ToursStrip() {
           <li key={t.slug}>
             <Link href={`/tours/${t.slug}`} className="block overflow-hidden rounded-2xl border border-line bg-white shadow-card">
               <span className="relative block aspect-[4/3]">
-                <Image src={t.photos[0]} alt="" fill sizes="(min-width: 1024px) 240px, 50vw" className="object-cover" />
+                <Image src={asset(t.photos[0])} alt="" fill sizes="(min-width: 1024px) 240px, 50vw" className="object-cover" />
               </span>
               <span className="block p-3 text-sm font-semibold">{t.name}</span>
             </Link>
@@ -266,7 +267,7 @@ function Location() {
   return (
     <section id="como-llegar" className="mx-auto grid max-w-5xl scroll-mt-4 gap-5 px-4 pb-10 lg:grid-cols-2 lg:items-center">
       <div className="relative aspect-[4/3] overflow-hidden rounded-2xl lg:order-2">
-        <Image src="/img/aereo.jpg" alt="Vista aérea del lodge y su parqueo" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+        <Image src={asset("/img/aereo.jpg")} alt="Vista aérea del lodge y su parqueo" fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
       </div>
       <div>
         <h2 className="text-2xl font-bold lg:text-3xl">Cómo llegar</h2>
@@ -295,7 +296,7 @@ function ClosedHome({ state }: { state: AppState }) {
       <SiteHeader />
       <main>
         <section className="relative isolate px-4 py-14 text-center text-white">
-          <Image src="/img/rio.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover" />
+          <Image src={asset("/img/rio.jpg")} alt="" fill sizes="100vw" className="-z-20 object-cover" />
           <div className="absolute inset-0 -z-10 bg-forest/85" />
           <h1 className="text-4xl font-bold">Volvemos pronto</h1>
           <p className="mx-auto mt-3 max-w-md text-sm">
