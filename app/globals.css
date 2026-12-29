@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #35ac39;
+  --color-brand-hover: #2f9b33;
+  --color-brand-ink: #1c7420;
+  --color-brand-soft: #e3f4e4;
+  --color-forest: #0b2e0c;
+  --color-forest-soft: #1a431b;
+  --color-canvas: #f5f6fa;
+  --color-ink: #14210f;
+  --color-muted: #566056;
+  --color-line: #dfe3e8;
+  --color-warn: #fff0bf;
+  --color-warn-ink: #5c4300;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbe3e1;
+  --color-danger-ink: #7a1712;
+  --color-info-soft: #d9e8fb;
+  --color-info-ink: #123a66;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --shadow-card: 0 1px 2px rgb(11 46 12 / 0.06), 0 8px 24px -16px rgb(11 46 12 / 0.25);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-ink);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  select,
+  label:has(input[type="checkbox"]),
+  label:has(input[type="radio"]) {
+    cursor: pointer;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-brand-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
