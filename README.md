@@ -2,6 +2,8 @@
 
 Demo navegable de la web de Sarapiquí Lodge (cabinas y comedor en Puerto Viejo de Sarapiquí, Costa Rica), pensada primero para celular.
 
+**Verla en línea:** https://jasongonzalezdeveloper.github.io/sarapiquilodge-demo/ (el recorrido guiado está en [/demo](https://jasongonzalezdeveloper.github.io/sarapiquilodge-demo/demo/)).
+
 No hay servidor, base de datos ni cobros reales. Todo son datos de ejemplo guardados en el navegador, así que cada persona que abre la demo ve sus propios cambios.
 
 ## Cómo correrla
@@ -47,7 +49,17 @@ npm run test:e2e
 - `lib/data`: datos de ejemplo y lectura o escritura en `localStorage`. Los componentes solo pasan por aquí, para poder cambiar después a una API con base de datos.
 - `components/site` y `components/admin`: pantallas.
 
-Está lista para desplegar en Vercel sin variables de entorno y lleva `noindex`.
+## Publicación
+
+`npm run build` genera archivos estáticos en `out/` y `npm start` los sirve en local.
+
+El flujo [demo.yml](.github/workflows/demo.yml) de GitHub Actions corre en cada push y pull request:
+
+1. Lint, tipos y pruebas de reglas.
+2. Pruebas en navegador sobre la misma carpeta que se publica.
+3. En `main`, publica en GitHub Pages.
+
+La variable `NEXT_PUBLIC_BASE_PATH` indica la subcarpeta donde vive el sitio; el flujo la pone solo. En Vercel no hace falta definirla. La página lleva `noindex`.
 
 ## Por confirmar con el cliente
 
