@@ -4,6 +4,7 @@ import type {
   AppState, Booking, BookingStatus, CleaningStatus, ISODate, MealKey, PaymentMethod,
   Rates, Offer, Room, Source,
 } from "../domain/types";
+import { EXAMPLE_CODE } from "./examples";
 
 export const STATE_VERSION = 1;
 
@@ -63,11 +64,10 @@ interface Spec {
 }
 
 let sequence = 100;
-/** Código fijo de Carlos Mora, el que se usa para probar. La numeración automática lo salta. */
-const DEMO_CODE = "SL-2027-0114";
+/** El código de Carlos Mora es fijo y la numeración automática lo salta. */
 const nextCode = () => {
   const code = `SL-2027-${String(++sequence).padStart(4, "0")}`;
-  return code === DEMO_CODE ? `SL-2027-${String(++sequence).padStart(4, "0")}` : code;
+  return code === EXAMPLE_CODE ? `SL-2027-${String(++sequence).padStart(4, "0")}` : code;
 };
 
 function booking(spec: Spec): Booking {

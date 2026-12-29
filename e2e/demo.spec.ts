@@ -251,3 +251,26 @@ test("11: cada tour abre su detalle con el mensaje de WhatsApp", async ({ page }
     await noOverflow(page);
   }
 });
+
+test("los formularios vienen llenos: se reserva sin escribir nada", async ({ page }) => {
+  await pickRoom(page, "?llegada=2027-01-11&salida=2027-01-13");
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await page.getByRole("button", { name: "Revisar y pagar anticipo" }).click();
+  await page.getByRole("button", { name: /^Pagar ₡/ }).click();
+  await page.getByRole("button", { name: "Aprobar pago (simulado)" }).click();
+  await expect(page.getByRole("heading", { name: "¡Reserva confirmada!" })).toBeVisible();
+
+  await page.goto("/mi-reserva");
+  await page.getByRole("button", { name: "Buscar" }).click();
+  await expect(page.getByTestId("saldo")).toBeVisible();
+
+  await login(page, "/admin/nueva");
+  await page.getByRole("button", { name: "Ya pagó por SINPE" }).click();
+  await expect(page).toHaveURL(/\/admin\/reservas\/detalle\/\?id=SL-2027-\d{4}/);
+
+  await page.goto("/admin/habitaciones");
+  await page.getByRole("button", { name: "Nueva habitación" }).click();
+  await expect(page.getByLabel("Número")).toHaveValue("109");
+  await page.getByLabel("Piso").selectOption("2");
+  await expect(page.getByLabel("Número")).toHaveValue("207");
+});

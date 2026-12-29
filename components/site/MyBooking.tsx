@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { changeDates, chooseClosureOption, findBooking, joinWaitlist, requestExtension } from "@/lib/data/bookings";
+import { EXAMPLE_CODE } from "@/lib/data/examples";
 import { isClosedRange } from "@/lib/domain/availability";
 import { addDays, isISODate, TODAY } from "@/lib/domain/dates";
 import { extensionConflicts } from "@/lib/domain/extensions";
@@ -37,7 +38,7 @@ export function MyBooking() {
 
 function Search({ code }: { code: string }) {
   const router = useRouter();
-  const [value, setValue] = useState(code);
+  const [value, setValue] = useState(code || EXAMPLE_CODE);
   return (
     <form
       onSubmit={(e) => {

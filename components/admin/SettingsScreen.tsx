@@ -3,6 +3,7 @@
 import { BedDouble, ChevronRight, LogOut } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { EXAMPLE_ALLY } from "@/lib/data/examples";
 import { logOut } from "@/lib/data/session";
 import { saveSettings } from "@/lib/data/settings";
 import type { AppState, Settings } from "@/lib/domain/types";
@@ -23,8 +24,8 @@ export function SettingsScreen() {
 
 function Form({ state }: { state: AppState }) {
   const [settings, setSettings] = useState(state.settings);
-  const [allyName, setAllyName] = useState("");
-  const [allyPhone, setAllyPhone] = useState("");
+  const [allyName, setAllyName] = useState(EXAMPLE_ALLY.name);
+  const [allyPhone, setAllyPhone] = useState(EXAMPLE_ALLY.phone);
   const [message, setMessage] = useState<{ tone: "green" | "danger"; text: string } | null>(null);
   const count = (floor: 1 | 2) => state.rooms.filter((r) => r.floor === floor && r.status === "activa").length;
 

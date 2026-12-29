@@ -2,6 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { useState } from "react";
+import { nextRoomNumber } from "@/lib/data/examples";
 import { futureBookings, saveRoom, type RoomInput } from "@/lib/data/settings";
 import { capacity } from "@/lib/domain/availability";
 import { dateRange, floorLabel, peopleLabel, roomFeatures } from "@/lib/domain/format";
@@ -60,7 +61,7 @@ export function Rooms() {
 }
 
 function RoomForm({ state, room, onClose }: { state: AppState; room: Room | null; onClose: () => void }) {
-  const [form, setForm] = useState<RoomInput>(room ?? NEW);
+  const [form, setForm] = useState<RoomInput>(room ?? { ...NEW, number: nextRoomNumber(state.rooms, NEW.floor) });
   const [confirmed, setConfirmed] = useState(false);
   const [error, setError] = useState("");
 
@@ -101,7 +102,12 @@ function RoomForm({ state, room, onClose }: { state: AppState; room: Room | null
       <div className="grid grid-cols-2 gap-3">
         <Field label="Piso">
           {(p) => (
-            <select {...p} className={inputClass} value={form.floor} onChange={(e) => change({ floor: Number(e.target.value) as 1 | 2 })}>
+            <select {...p} className={inputClass} value={form.floor} onChange={(e) => {
+                const floor = Number(e.target.value) as 1 | 2;
+                // Si el número sigue siendo el sugerido, se sugiere el del otro piso.
+                const suggested = !room && form.number === nextRoomNumber(state.rooms, form.floor);
+                change(suggested ? { floor, number: nextRoomNumber(state.rooms, floor) } : { floor });
+              }}>
               <option value={1}>Primero</option>
               <option value={2}>Segundo</option>
             </select>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createBooking, quoteDraft, type Draft, type NewBooking as NewBookingInput } from "@/lib/data/bookings";
+import { EXAMPLE_AGENT, EXAMPLE_CALLER } from "@/lib/data/examples";
 import { availableRooms, capacity } from "@/lib/domain/availability";
 import { addDays, isISODate, TODAY } from "@/lib/domain/dates";
 import { colones, floorLabel, MEAL_LABELS, plural, roomFeatures } from "@/lib/domain/format";
@@ -27,17 +28,21 @@ export function NewBooking({ arrival }: { arrival?: string }) {
 function Form({ state, arrival }: { state: AppState; arrival?: string }) {
   const router = useRouter();
   const first = arrival && isISODate(arrival) && arrival >= TODAY ? arrival : TODAY;
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
+  const [name, setName] = useState(EXAMPLE_CALLER.name);
+  const [phone, setPhone] = useState(EXAMPLE_CALLER.phone);
   const [source, setSource] = useState<Source>("whatsapp");
   const [checkIn, setCheckIn] = useState(first);
   const [checkOut, setCheckOut] = useState(addDays(first, 2));
   const [filters, setFilters] = useState({ ac: false, shower: false });
-  const [chosen, setChosen] = useState<Record<string, number>>({});
+  // Empieza con la primera habitación libre ya elegida.
+  const [chosen, setChosen] = useState<Record<string, number>>(() => {
+    const [room] = availableRooms(state, { checkIn: first, checkOut: addDays(first, 2), filters: { ac: false, shower: false } });
+    return room ? { [room.id]: Math.min(2, capacity(room)) } : {};
+  });
   const [meals, setMeals] = useState<MealKey[]>([]);
   const [agent, setAgent] = useState(false);
-  const [institution, setInstitution] = useState("");
-  const [badge, setBadge] = useState("");
+  const [institution, setInstitution] = useState(EXAMPLE_AGENT.institution);
+  const [badge, setBadge] = useState(EXAMPLE_AGENT.badge);
   const [error, setError] = useState("");
 
   const validDates = isISODate(checkIn) && isISODate(checkOut) && checkIn >= TODAY && checkOut > checkIn;

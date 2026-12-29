@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { createBooking, quoteDraft } from "@/lib/data/bookings";
 import { resolveDraft, saveDraft, type BookingDraft } from "@/lib/data/draft";
+import { EXAMPLE_AGENT, EXAMPLE_GUEST } from "@/lib/data/examples";
 import { dateRange, colones, longDate, nightsLabel, peopleLabel, plural, shortDate } from "@/lib/domain/format";
 import { balance, bookingTotal, depositFor, paidTotal } from "@/lib/domain/pricing";
 import type { AppState, Guest } from "@/lib/domain/types";
@@ -27,8 +28,6 @@ function NothingChosen() {
   );
 }
 
-const EMPTY: Guest = { name: "", phone: "", email: "", idNumber: "", arrivalTime: "", companyId: "" };
-
 export function GuestData() {
   const state = useStore();
   const draft = useDraft();
@@ -42,11 +41,14 @@ export function GuestData() {
 
 function GuestForm({ state, draft }: { state: AppState; draft: BookingDraft }) {
   const router = useRouter();
-  const [guest, setGuest] = useState<Guest>(draft.guest ?? EMPTY);
+  const [guest, setGuest] = useState<Guest>(
+    draft.guest ? { ...draft.guest, companyId: draft.guest.companyId || EXAMPLE_GUEST.companyId } : EXAMPLE_GUEST,
+  );
   const [company, setCompany] = useState(Boolean(draft.guest?.companyId));
-  const [institution, setInstitution] = useState(draft.institution ?? "");
-  const [badge, setBadge] = useState(draft.badge ?? "");
-  const [privacy, setPrivacy] = useState(Boolean(draft.guest));
+  const [institution, setInstitution] = useState(draft.institution || EXAMPLE_AGENT.institution);
+  const [badge, setBadge] = useState(draft.badge || EXAMPLE_AGENT.badge);
+  // Marcada solo en la demo: en el sitio real el consentimiento lo marca la persona.
+  const [privacy, setPrivacy] = useState(true);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const resolved = resolveDraft(state, draft);
   if (!resolved) return <NothingChosen />;

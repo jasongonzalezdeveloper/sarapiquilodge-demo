@@ -2,6 +2,7 @@
 
 import { Plus } from "lucide-react";
 import { useState } from "react";
+import { EXAMPLE_OFFER } from "@/lib/data/examples";
 import { saveOffers, saveRates } from "@/lib/data/settings";
 import { colones, MEAL_LABELS, peopleLabel } from "@/lib/domain/format";
 import { MEAL_KEYS } from "@/lib/domain/pricing";
@@ -134,7 +135,7 @@ function Form({ state }: { state: AppState }) {
 }
 
 function NewOffer({ onAdd, onCancel }: { onAdd: (o: Offer) => void; onCancel: () => void }) {
-  const [name, setName] = useState("");
+  const [name, setName] = useState(EXAMPLE_OFFER);
   const [condition, setCondition] = useState<Offer["condition"]>("noches");
   const [min, setMin] = useState("3");
   const [percent, setPercent] = useState("5");

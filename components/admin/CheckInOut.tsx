@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { addCharge, checkIn, checkOut, findBooking, removeAgentRate, removeCharge, setRoomCleaning } from "@/lib/data/bookings";
+import { EXAMPLE_CHARGE, EXAMPLE_GUEST, EXAMPLE_PLATE } from "@/lib/data/examples";
 import { dateRange, colones, floorLabel, MEAL_LABELS, METHOD_LABELS, nightsLabel, peopleLabel, roomFeatures } from "@/lib/domain/format";
 import { balance, bookingQuote, bookingTotal, paidTotal } from "@/lib/domain/pricing";
 import { arrivals, currentRooms } from "@/lib/domain/today";
@@ -65,13 +66,14 @@ const COLLECT: { key: PaymentMethod | "salida"; label: string }[] = [
 ];
 
 function CheckInForm({ state, booking }: { state: AppState; booking: Booking }) {
-  const [idNumber, setIdNumber] = useState(booking.guest.idNumber);
-  const [plate, setPlate] = useState(booking.guest.plate ?? "");
-  const [verified, setVerified] = useState(false);
-  const [badge, setBadge] = useState(false);
+  const [idNumber, setIdNumber] = useState(booking.guest.idNumber || EXAMPLE_GUEST.idNumber);
+  const [plate, setPlate] = useState(booking.guest.plate ?? EXAMPLE_PLATE);
+  // Las confirmaciones vienen marcadas solo en la demo.
+  const [verified, setVerified] = useState(true);
+  const [badge, setBadge] = useState(true);
   const [method, setMethod] = useState<PaymentMethod | "salida">("sinpe");
-  const [key, setKey] = useState(false);
-  const [explained, setExplained] = useState(false);
+  const [key, setKey] = useState(true);
+  const [explained, setExplained] = useState(true);
   const [error, setError] = useState("");
   const [changing, setChanging] = useState(false);
   const router = useRouter();
@@ -186,13 +188,13 @@ export function CheckOutScreen({ id }: { id: string }) {
 
 function CheckOutForm({ state, booking }: { state: AppState; booking: Booking }) {
   const router = useRouter();
-  const [checks, setChecks] = useState([false, false, false]);
+  const [checks, setChecks] = useState([true, true, true]);
   const [method, setMethod] = useState<PaymentMethod>("efectivo");
   const [invoice, setInvoice] = useState(true);
-  const [email, setEmail] = useState(booking.guest.email);
+  const [email, setEmail] = useState(booking.guest.email || EXAMPLE_GUEST.email);
   const [adding, setAdding] = useState(false);
   const [label, setLabel] = useState("Consumo del comedor");
-  const [amount, setAmount] = useState("");
+  const [amount, setAmount] = useState(EXAMPLE_CHARGE);
   const [error, setError] = useState("");
 
   if (booking.status === "finalizada") {
@@ -280,7 +282,7 @@ function CheckOutForm({ state, booking }: { state: AppState; booking: Booking })
           onSubmit={(e) => {
             e.preventDefault();
             addCharge(booking.id, label.trim() || "Otro cargo", Math.round(value));
-            setAmount("");
+            setAmount(EXAMPLE_CHARGE);
             setAdding(false);
           }}
         >
