@@ -61,6 +61,27 @@ El flujo [demo.yml](.github/workflows/demo.yml) de GitHub Actions corre en cada 
 
 La variable `NEXT_PUBLIC_BASE_PATH` indica la subcarpeta donde vive el sitio; el flujo la pone solo. En Vercel no hace falta definirla. La página lleva `noindex`.
 
+## Créditos de fotos de los tours
+
+Las fotos de `public/img/tours/` vienen de Wikimedia Commons, a 1280 px de ancho. Son CC0 o de dominio público (DP), así que no piden atribución; se anota la fuente para poder verificarla. Son ilustrativas, casi ninguna es de Sarapiquí, y la licencia no cubre el permiso de imagen de las personas que aparecen: en el sitio real van las fotos del cliente.
+
+| Archivo | Fuente | Autor | Licencia |
+| --- | --- | --- | --- |
+| `rafting-1` | [Rafting, Fırtına Deresi](https://commons.wikimedia.org/wiki/File:Rafting,_F%C4%B1rt%C4%B1na_Deresi,_Rize_2014.jpg) | Hamdigumus | CC0 |
+| `rafting-2` | [Rafting in the Borjomi valley](https://commons.wikimedia.org/wiki/File:Rafting_in_the_Borjomi_valley,_Georgia.jpg) | Марина Сиротинина | CC0 |
+| `canopy-1` | [Tapijulapa Canoppy](https://commons.wikimedia.org/wiki/File:Tapijulapa_Canoppy.jpg) | Alfonsobouchot | DP |
+| `canopy-2` | [Zip line Bovec](https://commons.wikimedia.org/wiki/File:Zip_line_Bovec.jpg) | Aschroet | CC0 |
+| `tour-de-cacao-1` | [Cacao pod](https://commons.wikimedia.org/wiki/File:Cacao-pod-k4636-14.jpg) | Keith Weller, USDA ARS | DP |
+| `tour-de-cacao-2` | [USDA, mazorcas de cacao](https://commons.wikimedia.org/wiki/File:20151118-OSEC-UNK-2935_%2823904959686%29.jpg) | USDA | DP |
+| `tour-de-pina-organica-1` | [Pineapple field 01](https://commons.wikimedia.org/wiki/File:Del_Monte_Pineapple_field_at_Camp_Philips,_Bukidnon,_Philippines_01.jpg) | Obsidian Soul | CC0 |
+| `tour-de-pina-organica-2` | [Pineapple field 02](https://commons.wikimedia.org/wiki/File:Del_Monte_Pineapple_field_at_Camp_Philips,_Bukidnon,_Philippines_02.jpg) | Obsidian Soul | CC0 |
+| `cabalgata-1` | [Mountain Trails on Horseback](https://commons.wikimedia.org/wiki/File:Mountain_Trails_on_Horseback_%2852582029540%29.jpg) | USFWS Mountain Prairie | DP |
+| `cabalgata-2` | [Two riders on a trail](https://commons.wikimedia.org/wiki/File:Two_riders_on_a_trail_%283cc52b06-e950-4ded-86c0-f118ce46b27e%29.JPG) | NPS | DP |
+| `tour-en-bote-1` | [Tortuguero boat trip](https://commons.wikimedia.org/wiki/File:Tortuguero_boat_trip.JPG) | Lars0001 | DP |
+| `tour-en-bote-2` | [The Shadow Remains](https://commons.wikimedia.org/wiki/File:The_Shadow_Remains_%28260030127%29.jpeg) | Kailash U | CC0 |
+| `kayak-1` | [White kayak on a river](https://commons.wikimedia.org/wiki/File:White_kayak_on_a_river_%28Unsplash%29.jpg) | Laura Lefurgey-Smith | CC0 |
+| `kayak-2` | [Sunset kayak](https://commons.wikimedia.org/wiki/File:Sunset_kayak_%28Unsplash%29.jpg) | Patrick Fore | CC0 |
+
 ## Por confirmar con el cliente
 
 - Cantidad de habitaciones (14 de ejemplo) y qué tiene cada una.

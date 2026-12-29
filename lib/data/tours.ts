@@ -1,6 +1,8 @@
 /**
  * Contenido de "Explore Sarapiquí". Los textos son de ejemplo: duración, precio y
  * operador están por confirmar con el cliente, por eso no se inventan.
+ * Las fotos son ilustrativas (CC0 o dominio público, créditos en el README) y se
+ * reemplazan por las del cliente.
  */
 export interface Tour {
   slug: string;
@@ -14,6 +16,7 @@ export interface Tour {
 }
 
 const pending = { duration: "Por confirmar", price: "Consultar" };
+const photos = (slug: string) => [1, 2].map((n) => `/img/tours/${slug}-${n}.jpg`);
 
 export const TOURS: Tour[] = [
   {
@@ -24,7 +27,7 @@ export const TOURS: Tour[] = [
       "Recorrido en balsa por el río, con guía. Texto de ejemplo: el nivel de dificultad y el punto de salida están por confirmar.",
     ...pending,
     bring: ["Ropa que se pueda mojar", "Zapatos amarrados o sandalias de correa", "Bloqueador solar", "Muda de ropa"],
-    photos: ["/img/rio.jpg", "/img/aereo.jpg"],
+    photos: photos("rafting"),
   },
   {
     slug: "canopy",
@@ -34,7 +37,7 @@ export const TOURS: Tour[] = [
       "Circuito de cables entre plataformas con equipo de seguridad y guías. Texto de ejemplo: la cantidad de cables está por confirmar.",
     ...pending,
     bring: ["Zapatos cerrados", "Pantalón cómodo", "Repelente"],
-    photos: ["/img/aereo.jpg", "/img/rio.jpg"],
+    photos: photos("canopy"),
   },
   {
     slug: "tour-de-cacao",
@@ -44,7 +47,7 @@ export const TOURS: Tour[] = [
       "Caminata por una finca para conocer cómo se cultiva y procesa el cacao. Texto de ejemplo: la finca está por confirmar.",
     ...pending,
     bring: ["Zapatos para barro", "Repelente", "Agua"],
-    photos: ["/img/deck.jpg", "/img/rio.jpg"],
+    photos: photos("tour-de-cacao"),
   },
   {
     slug: "tour-de-pina-organica",
@@ -54,7 +57,7 @@ export const TOURS: Tour[] = [
       "Recorrido por una plantación orgánica con prueba de fruta. Texto de ejemplo: la finca está por confirmar.",
     ...pending,
     bring: ["Sombrero o gorra", "Bloqueador solar", "Zapatos cerrados"],
-    photos: ["/img/aereo.jpg", "/img/deck.jpg"],
+    photos: photos("tour-de-pina-organica"),
   },
   {
     slug: "cabalgata",
@@ -64,7 +67,7 @@ export const TOURS: Tour[] = [
       "Paseo guiado a caballo, apto para quien va por primera vez. Texto de ejemplo: la ruta está por confirmar.",
     ...pending,
     bring: ["Pantalón largo", "Zapatos cerrados", "Gorra"],
-    photos: ["/img/deck.jpg", "/img/aereo.jpg"],
+    photos: photos("cabalgata"),
   },
   {
     slug: "tour-en-bote",
@@ -74,7 +77,7 @@ export const TOURS: Tour[] = [
       "Recorrido en bote por el río para observar aves, monos y reptiles. Texto de ejemplo: el muelle de salida está por confirmar.",
     ...pending,
     bring: ["Binoculares si tiene", "Capa o impermeable", "Cámara"],
-    photos: ["/img/rio.jpg", "/img/deck.jpg"],
+    photos: photos("tour-en-bote"),
   },
   {
     slug: "kayak",
@@ -84,7 +87,7 @@ export const TOURS: Tour[] = [
       "Salida en kayak por un tramo calmado del río. Texto de ejemplo: el alquiler de equipo está por confirmar.",
     ...pending,
     bring: ["Ropa que se pueda mojar", "Bloqueador solar", "Bolsa seca para el celular"],
-    photos: ["/img/rio.jpg", "/img/aereo.jpg"],
+    photos: photos("kayak"),
   },
 ];
 
