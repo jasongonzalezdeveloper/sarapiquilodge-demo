@@ -84,11 +84,12 @@ test("ninguna pantalla se desborda ni muestra errores", async ({ page }) => {
   }
 });
 
-test("el panel pide entrar y la página pública no enlaza a él", async ({ page }) => {
+test("el panel pide entrar y se llega desde el pie de la página pública", async ({ page }) => {
   await page.goto("/admin/hoy");
   await expect(page.getByRole("button", { name: "Acceder" })).toBeVisible();
   await page.goto("/");
-  await expect(page.locator(`a[href^="${BASE}/admin"]`)).toHaveCount(0);
+  await page.getByRole("link", { name: "Acceso administración" }).click();
+  await expect(page.getByRole("button", { name: "Acceder" })).toBeVisible();
 });
 
 test("1 y 8: reservar y pagar aparece en el panel, persiste y se puede reiniciar", async ({ page }) => {

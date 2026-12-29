@@ -83,6 +83,7 @@ export function SiteFooter() {
         <Link href="/privacidad" className="inline-block py-2 underline">Privacidad</Link> · Factura electrónica disponible
       </p>
       <p>Sarapiquí Lodge · Precios y horarios de ejemplo</p>
+      <p><Link href="/admin" className="inline-block py-2 underline">Acceso administración</Link></p>
     </footer>
   );
 }

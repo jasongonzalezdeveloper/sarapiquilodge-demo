@@ -23,7 +23,7 @@ Abra http://localhost:3000.
 | `/demo` | Recorrido guiado y «Reiniciar datos de ejemplo» |
 | `/admin` | Panel del hospedaje (toque «Acceder») |
 
-El inicio de sesión es solo visual: los datos ya vienen puestos y no protege nada. La página pública no enlaza al panel.
+El inicio de sesión es solo visual: los datos ya vienen puestos y no protege nada. El pie de la página pública enlaza al panel («Acceso administración») para que se encuentre fácil en la demo; en el sitio real conviene quitar ese enlace.
 
 La fecha de «hoy» está fija en el lunes 11 de enero de 2027, para que la demo siempre muestre llegadas, salidas y huéspedes.
 
