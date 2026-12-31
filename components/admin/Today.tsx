@@ -159,7 +159,6 @@ function Content({ state }: { state: AppState }) {
         </ul>
       </section>
 
-      <Link href="/admin/nueva" className={btn("dark", "w-full lg:!hidden")}>+ Nueva reserva (llamada o WhatsApp)</Link>
       <ClosureLink />
     </>
   );

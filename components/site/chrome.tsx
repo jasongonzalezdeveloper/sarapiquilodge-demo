@@ -1,10 +1,10 @@
 "use client";
 
-import { ChevronLeft, Menu, X } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { asset, MAPS_LINK, PHONE, WHATSAPP, whatsappLink } from "@/lib/site";
+import { MobileMenu } from "../MobileMenu";
 import { btn } from "../ui";
 
 export { MAPS_LINK, PHONE, WHATSAPP, whatsappLink };
@@ -31,9 +31,21 @@ export function DemoNotice() {
   );
 }
 
+function SiteMenu() {
+  return (
+    <MobileMenu>
+      {LINKS.map((l) => (
+        <Link key={l.href} href={l.href} className="block border-b border-white/10 py-3.5 font-semibold">
+          {l.label}
+        </Link>
+      ))}
+      <Link href="/disponibilidad" className={btn("primary", "mt-3 w-full")}>Reservar</Link>
+    </MobileMenu>
+  );
+}
+
 /** Encabezado del sitio. Con `overlay` va encima de la foto principal. */
 export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
-  const [open, setOpen] = useState(false);
   return (
     <header className={overlay ? "absolute inset-x-0 top-0 z-20" : "relative z-20 bg-forest"}>
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
@@ -46,27 +58,8 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           ))}
           <Link href="/disponibilidad" className={btn()}>Reservar</Link>
         </nav>
-        <button
-          type="button"
-          className="grid size-12 place-items-center rounded-xl border border-white/40 bg-forest/40 text-white lg:hidden"
-          aria-expanded={open}
-          aria-controls="menu-movil"
-          aria-label={open ? "Cerrar menú" : "Abrir menú"}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X aria-hidden /> : <Menu aria-hidden />}
-        </button>
+        <SiteMenu />
       </div>
-      {open && (
-        <nav id="menu-movil" aria-label="Menú" className="absolute inset-x-0 top-full z-30 border-t border-white/10 bg-forest px-4 pb-4 lg:hidden">
-          {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block border-b border-white/10 py-3.5 font-semibold text-white">
-              {l.label}
-            </Link>
-          ))}
-          <Link href="/disponibilidad" className={btn("primary", "mt-3 w-full")}>Reservar</Link>
-        </nav>
-      )}
     </header>
   );
 }
@@ -101,13 +94,16 @@ export function StepHeader({ title, back, step, wide = false }: { title: string;
           <SiteHeader />
         </div>
       )}
-      <header className={`bg-forest text-white ${wide ? "lg:bg-transparent lg:text-ink" : ""}`}>
+      <header className={`relative z-20 bg-forest text-white ${wide ? "lg:bg-transparent lg:text-ink" : ""}`}>
         <div className={`mx-auto flex max-w-3xl items-center gap-3 px-4 py-3 ${wide ? "lg:max-w-5xl lg:pb-1 lg:pt-7" : ""}`}>
           <Link href={back} aria-label="Volver" className={`grid size-12 shrink-0 place-items-center rounded-xl bg-white/10 ${wide ? "lg:border lg:border-line lg:bg-white" : ""}`}>
             <ChevronLeft aria-hidden />
           </Link>
-          <h1 className={`flex-1 text-lg font-semibold leading-tight ${wide ? "lg:text-3xl lg:font-bold" : ""}`}>{title}</h1>
-          {step && <p className={`shrink-0 text-xs font-semibold text-white/80 ${wide ? "lg:text-muted" : ""}`}>Paso {step} de 3</p>}
+          <div className="min-w-0 flex-1 lg:flex lg:items-center lg:gap-3">
+            <h1 className={`flex-1 text-lg font-semibold leading-tight ${wide ? "lg:text-3xl lg:font-bold" : ""}`}>{title}</h1>
+            {step && <p className={`shrink-0 text-xs font-semibold text-white/80 ${wide ? "lg:text-muted" : ""}`}>Paso {step} de 3</p>}
+          </div>
+          <SiteMenu />
         </div>
       </header>
     </>

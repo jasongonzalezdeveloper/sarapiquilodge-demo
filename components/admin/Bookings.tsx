@@ -73,7 +73,6 @@ export function BookingList() {
           </li>
         ))}
       </ul>
-      <Link href="/admin/nueva" className={btn("dark", "w-full lg:!hidden")}>+ Nueva reserva</Link>
     </AdminPage>
   );
 }

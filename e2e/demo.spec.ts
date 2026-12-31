@@ -92,6 +92,27 @@ test("el panel pide entrar y se llega desde el pie de la página pública", asyn
   await expect(page.getByRole("button", { name: "Acceder" })).toBeVisible();
 });
 
+test("en celular hay accesos rápidos y menú hamburguesa", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "solo celular");
+  await login(page, "/admin/hoy");
+  const quick = page.getByRole("navigation", { name: "Accesos rápidos" });
+  await expect(quick.getByRole("link", { name: "Hoy" })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("link", { name: "Check-in rápido" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Nueva reserva" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Abrir menú" }).click();
+  await page.getByRole("navigation", { name: "Panel" }).getByRole("link", { name: "Tarifas" }).click();
+  await expect(page.getByRole("heading", { name: "Tarifas", level: 1 })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Abrir menú" })).toBeVisible();
+
+  for (const path of ["/", "/disponibilidad", "/mi-reserva"]) {
+    await page.goto(path);
+    await page.getByRole("button", { name: "Abrir menú" }).click();
+    await expect(page.getByRole("navigation", { name: "Menú" }).getByRole("link", { name: "Mi reserva" })).toBeVisible();
+    await noOverflow(page);
+  }
+});
+
 test("1 y 8: reservar y pagar aparece en el panel, persiste y se puede reiniciar", async ({ page }) => {
   await page.goto("/disponibilidad?llegada=2027-01-11&salida=2027-01-13");
   const before = await occupancyText(page);
